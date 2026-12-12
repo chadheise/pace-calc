@@ -37,11 +37,15 @@ function timeToSeconds(time: Time): number {
 }
 
 export function formatSecondsAsTime(seconds: number): string {
-  hours = secondsToHours(seconds);
-  secondsRemaining = seconds - hours * 60 * 60;
-  minutes = secondsToMinutes(secondsRemaining);
-  seconds = Math.round(secondsRemaining - minutes * 60);
-  return formatTime(seconds, minutes, hours);
+  // Round to whole seconds before splitting into components so that values
+  // like 419.9999 (from floating point unit conversions) display as 7:00
+  // instead of 6:60.
+  const totalSeconds = Math.round(seconds);
+  const hours = secondsToHours(totalSeconds);
+  const secondsRemaining = totalSeconds - hours * 60 * 60;
+  const minutes = secondsToMinutes(secondsRemaining);
+  const secs = secondsRemaining - minutes * 60;
+  return formatTime(secs, minutes, hours);
 }
 
 function secondsToHours(seconds: number): number {
