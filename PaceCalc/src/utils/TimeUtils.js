@@ -66,9 +66,6 @@ function formatTime(sec: ?number, min: ?number, hr: ?number): string {
     }
     return hr + ":" + min + ":" + sec;
   } else if (min) {
-    if (min < 10) {
-      min = "0" + min.toString();
-    }
     if (sec < 10) {
       sec = "0" + sec;
     }
