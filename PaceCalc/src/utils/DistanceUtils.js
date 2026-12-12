@@ -22,7 +22,10 @@ export function distanceStringToKm(
   distance: string,
   unit: "km" | "mi"
 ): number {
-  return Number(distanceStringToKmString(distance, unit));
+  // Convert from the raw input rather than the 2-decimal display string so
+  // pace calculations aren't skewed by rounding (e.g. 1 mi -> 1.61 km).
+  const value = Number(distance);
+  return unit === "km" ? value : milesToKm(value);
 }
 
 export function distanceStringToKmString(
@@ -43,4 +46,24 @@ export function distanceStringToMiString(
     return distance;
   }
   return round(kmToMiles(Number(distance)), 2).toString();
+}
+
+export function sanitizeDistanceText(text: string): string {
+  // Trim duplicate trailing decimals
+  const prefix = text.substring(0, text.length - 1);
+  if (prefix.includes(".") && text[text.length - 1] === ".") {
+    text = text.substring(0, text.length - 1);
+  }
+
+  // If it starts with decminal, prefix with 0
+  if (text[0] === ".") {
+    text = "0" + text;
+  }
+
+  // Only allow 2 decimal places as input
+  const decimalIndex = text.indexOf(".");
+  const hasDecimal = decimalIndex != -1;
+  text = hasDecimal ? text.substring(0, decimalIndex + 3) : text;
+
+  return text;
 }
