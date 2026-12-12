@@ -41,6 +41,10 @@ export function formatSecondsAsTime(seconds: number): string {
   // like 419.9999 (from floating point unit conversions) display as 7:00
   // instead of 6:60.
   const totalSeconds = Math.round(seconds);
+  // No time or distance entered yet: show a placeholder instead of "0 sec".
+  if (!(totalSeconds > 0)) {
+    return "–";
+  }
   const hours = secondsToHours(totalSeconds);
   const secondsRemaining = totalSeconds - hours * 60 * 60;
   const minutes = secondsToMinutes(secondsRemaining);
@@ -72,8 +76,5 @@ function formatTime(sec: ?number, min: ?number, hr: ?number): string {
     return min + ":" + sec;
   }
 
-  if (sec < 10) {
-    sec = "0" + sec;
-  }
   return sec + " sec";
 }
