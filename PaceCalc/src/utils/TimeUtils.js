@@ -10,6 +10,17 @@ export type Time = {
   sec: number,
 };
 
+export function isValidTime(time: Time): boolean {
+  return (
+    0 <= time.hr &&
+    time.hr < 100 &&
+    0 <= time.min &&
+    time.min < 60 &&
+    0 <= time.sec &&
+    time.sec < 60
+  );
+}
+
 export function secondsPerKm(time: Time, distanceInKm: number): number {
   const totalSeconds = timeToSeconds(time);
   return distanceInKm > 0 ? totalSeconds / distanceInKm : 0;

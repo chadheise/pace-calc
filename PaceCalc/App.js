@@ -22,6 +22,7 @@ import {
   formatSecondsAsTime,
   kmPerHour,
   milesPerHour,
+  isValidTime,
 } from "./src/utils/TimeUtils";
 import { colors } from "./src/utils/styles";
 
@@ -70,14 +71,7 @@ export default function App(props: Props): React.Node {
   };
 
   const setTime = (time: Time) => {
-    if (
-      0 <= time.hr &&
-      time.hr < 100 &&
-      0 <= time.min &&
-      time.min < 60 &&
-      0 <= time.sec &&
-      time.sec < 60
-    ) {
+    if (isValidTime(time)) {
       setTimeState(time);
     }
   };

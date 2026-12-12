@@ -13,6 +13,7 @@ import {
   View,
 } from "react-native";
 
+import { sanitizeDistanceText } from "../utils/DistanceUtils";
 import { colors, sharedStyles } from "../utils/styles";
 
 type Props = {
@@ -31,11 +32,11 @@ export default function DistanceInput(props: Props): React.Node {
   };
 
   const onChangeText = (text: string) => {
-    text = sanitizeText(text);
+    text = sanitizeDistanceText(text);
     props.onChange(text);
   };
 
-  const textInputValue = sanitizeText(props.distance);
+  const textInputValue = sanitizeDistanceText(props.distance);
 
   return (
     <TouchableOpacity
@@ -58,26 +59,6 @@ export default function DistanceInput(props: Props): React.Node {
       </View>
     </TouchableOpacity>
   );
-}
-
-function sanitizeText(text: string): string {
-  // Trim duplicate trailing decimals
-  const prefix = text.substring(0, text.length - 1);
-  if (prefix.includes(".") && text[text.length - 1] === ".") {
-    text = text.substring(0, text.length - 1);
-  }
-
-  // If it starts with decminal, prefix with 0
-  if (text[0] === ".") {
-    text = "0" + text;
-  }
-
-  // Only allow 2 decimal places as input
-  const decimalIndex = text.indexOf(".");
-  const hasDecimal = decimalIndex != -1;
-  text = hasDecimal ? text.substring(0, decimalIndex + 3) : text;
-
-  return text;
 }
 
 const styles = StyleSheet.create({
