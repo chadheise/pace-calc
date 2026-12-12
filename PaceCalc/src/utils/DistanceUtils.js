@@ -22,7 +22,10 @@ export function distanceStringToKm(
   distance: string,
   unit: "km" | "mi"
 ): number {
-  return Number(distanceStringToKmString(distance, unit));
+  // Convert from the raw input rather than the 2-decimal display string so
+  // pace calculations aren't skewed by rounding (e.g. 1 mi -> 1.61 km).
+  const value = Number(distance);
+  return unit === "km" ? value : milesToKm(value);
 }
 
 export function distanceStringToKmString(

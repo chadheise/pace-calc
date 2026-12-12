@@ -11,24 +11,24 @@ export type Time = {
 };
 
 export function secondsPerKm(time: Time, distanceInKm: number): number {
-  totalSeconds = timeToSeconds(time);
+  const totalSeconds = timeToSeconds(time);
   return distanceInKm > 0 ? totalSeconds / distanceInKm : 0;
 }
 
 export function secondsPerMile(time: Time, distanceInKm: number): number {
-  totalSeconds = timeToSeconds(time);
+  const totalSeconds = timeToSeconds(time);
   return distanceInKm > 0 ? totalSeconds / kmToMiles(distanceInKm) : 0;
 }
 
 export function kmPerHour(time: Time, distanceInKm: number): number {
-  totalSeconds = timeToSeconds(time);
-  hours = (totalSeconds * 1.0) / (60 * 60);
+  const totalSeconds = timeToSeconds(time);
+  const hours = (totalSeconds * 1.0) / (60 * 60);
   return hours > 0 ? distanceInKm / hours : 0;
 }
 
 export function milesPerHour(time: Time, distanceInKm: number): number {
-  totalSeconds = timeToSeconds(time);
-  hours = (totalSeconds * 1.0) / (60 * 60);
+  const totalSeconds = timeToSeconds(time);
+  const hours = (totalSeconds * 1.0) / (60 * 60);
   return hours > 0 ? kmToMiles(distanceInKm) / hours : 0;
 }
 
