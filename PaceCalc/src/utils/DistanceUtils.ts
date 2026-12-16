@@ -1,3 +1,5 @@
+export type Unit = "km" | "mi";
+
 const KM_PER_MILE = 1.609344;
 
 export function kmToMiles(distanceInKm: number): number {
@@ -15,30 +17,21 @@ export function round(value: number, decimalPlaces: number) {
   );
 }
 
-export function distanceStringToKm(
-  distance: string,
-  unit: "km" | "mi",
-): number {
+export function distanceStringToKm(distance: string, unit: Unit): number {
   // Convert from the raw input rather than the 2-decimal display string so
   // pace calculations aren't skewed by rounding (e.g. 1 mi -> 1.61 km).
   const value = Number(distance);
   return unit === "km" ? value : milesToKm(value);
 }
 
-export function distanceStringToKmString(
-  distance: string,
-  unit: "km" | "mi",
-): string {
+export function distanceStringToKmString(distance: string, unit: Unit): string {
   if (unit === "km") {
     return distance;
   }
   return round(milesToKm(Number(distance)), 2).toString();
 }
 
-export function distanceStringToMiString(
-  distance: string,
-  unit: "km" | "mi",
-): string {
+export function distanceStringToMiString(distance: string, unit: Unit): string {
   if (unit === "mi") {
     return distance;
   }

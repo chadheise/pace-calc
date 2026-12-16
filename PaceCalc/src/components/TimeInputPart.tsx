@@ -8,21 +8,20 @@ import {
   View,
 } from "react-native";
 
-import { colors, sharedStyles } from "../utils/styles";
+import { useTheme } from "../theme";
 
 type Props = {
   unit: "hr" | "min" | "sec";
   value: number;
   onChange: (value: number) => void;
-  onFocus: () => void;
 };
 
 export default function TimeInputPart(props: Props) {
+  const { colors } = useTheme();
   const inputRef = useRef<TextInputInstance>(null);
 
   const focusTextInput = () => {
     inputRef.current?.focus();
-    props.onFocus();
   };
 
   const onChangeText = (text: string) => {
@@ -31,17 +30,17 @@ export default function TimeInputPart(props: Props) {
 
   return (
     <TouchableOpacity onPress={focusTextInput} style={styles.container}>
-      <View style={sharedStyles.wrapper}>
+      <View style={styles.wrapper}>
         <TextInput
           keyboardAppearance="dark"
           keyboardType="number-pad"
           onChangeText={onChangeText}
           ref={inputRef}
           returnKeyType="done"
-          style={sharedStyles.hiddenTextInput}
+          style={styles.hiddenInput}
           value={props.value.toString()}
         />
-        <Text style={[sharedStyles.text, styles.text]}>
+        <Text style={[styles.text, { color: colors.time }]}>
           {props.value} {props.unit}
         </Text>
       </View>
@@ -50,12 +49,8 @@ export default function TimeInputPart(props: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    marginTop: 10,
-    marginBottom: 10,
-    justifyContent: "center",
-  },
-  text: {
-    color: colors.accent2,
-  },
+  hiddenInput: { height: 0, width: 0 },
+  wrapper: { flexDirection: "row" },
+  text: { fontSize: 28 },
+  container: { marginVertical: 10 },
 });

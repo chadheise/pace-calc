@@ -10,21 +10,20 @@ import {
 } from "react-native";
 
 import { sanitizeDistanceText } from "../utils/DistanceUtils";
-import { colors, sharedStyles } from "../utils/styles";
+import { useTheme } from "../theme";
 
 type Props = {
   distance: string;
   unit: "km" | "mi";
   onChange: (distance: string) => void;
-  onFocus: () => void;
 };
 
 export default function DistanceInput(props: Props) {
+  const { colors } = useTheme();
   const inputRef = useRef<TextInputInstance>(null);
 
   const focusTextInput = () => {
     inputRef.current?.focus();
-    props.onFocus();
   };
 
   const onChangeText = (text: string) => {
@@ -37,19 +36,19 @@ export default function DistanceInput(props: Props) {
   return (
     <TouchableOpacity
       onPress={focusTextInput}
-      style={[sharedStyles.mainButton, styles.button]}
+      style={[styles.box, { borderColor: colors.distance }]}
     >
-      <View style={sharedStyles.wrapper}>
+      <View style={styles.wrapper}>
         <TextInput
           keyboardAppearance="dark"
           keyboardType="numeric"
           ref={inputRef}
           returnKeyType="done"
           onChangeText={onChangeText}
-          style={sharedStyles.hiddenTextInput}
+          style={styles.hiddenInput}
           value={textInputValue}
         />
-        <Text style={[sharedStyles.text, styles.text]}>
+        <Text style={[styles.text, { color: colors.distance }]}>
           {textInputValue} {props.unit}
         </Text>
       </View>
@@ -58,10 +57,16 @@ export default function DistanceInput(props: Props) {
 }
 
 const styles = StyleSheet.create({
-  button: {
-    borderColor: colors.accent1,
+  box: {
+    alignItems: "center",
+    alignSelf: "stretch",
+    borderWidth: 1,
+    flexDirection: "row",
+    justifyContent: "space-around",
+    marginVertical: 5,
+    minHeight: 50,
   },
-  text: {
-    color: colors.accent1,
-  },
+  hiddenInput: { height: 0, width: 0 },
+  wrapper: { flexDirection: "row" },
+  text: { fontSize: 28 },
 });

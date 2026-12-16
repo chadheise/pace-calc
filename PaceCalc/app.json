@@ -41,7 +41,15 @@
         {
           "style": "light"
         }
-      ]
-    ]
+      ],
+      "expo-router",
+      "expo-font"
+    ],
+    "userInterfaceStyle": "automatic",
+    "scheme": "pacecalc",
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
   }
 }

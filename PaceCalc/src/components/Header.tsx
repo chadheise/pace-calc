@@ -1,27 +1,24 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text } from "react-native";
 
-import { colors } from "../utils/styles";
+import { useTheme } from "../theme";
 
-type Props = {
-  title: string;
-};
-
-export default function Header(props: Props) {
+export default function Header({ title }: { title: string }) {
+  const { colors } = useTheme();
   return (
-    <View style={styles.container}>
-      <Text style={styles.header}>{props.title}</Text>
-    </View>
+    <Text
+      accessibilityRole="header"
+      style={[styles.header, { color: colors.text }]}
+    >
+      {title}
+    </Text>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    width: "100%",
-    marginTop: 5,
-    marginBottom: 5,
-  },
   header: {
-    fontSize: 20,
-    color: colors.primary,
+    fontSize: 18,
+    fontWeight: "600",
+    marginBottom: 8,
+    marginTop: 18,
   },
 });

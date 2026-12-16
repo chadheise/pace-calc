@@ -1,22 +1,18 @@
 import type { Time } from "../utils/TimeUtils";
 
-import { colors, sharedStyles } from "../utils/styles";
+import { useTheme } from "../theme";
 import TimeInputPart from "./TimeInputPart";
-import { type LayoutChangeEvent, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 type Props = {
   time: Time;
   onChange: (time: Time) => void;
-  onFocus: () => void;
-  onLayout: (event: LayoutChangeEvent) => void;
 };
 
 export default function TimeInput(props: Props) {
+  const { colors } = useTheme();
   return (
-    <View
-      onLayout={props.onLayout}
-      style={[sharedStyles.mainButton, styles.button]}
-    >
+    <View style={[styles.box, { borderColor: colors.time }]}>
       <TimeInputPart
         unit="hr"
         value={props.time.hr}
@@ -27,7 +23,6 @@ export default function TimeInput(props: Props) {
             sec: props.time.sec,
           })
         }
-        onFocus={props.onFocus}
       />
       <TimeInputPart
         unit="min"
@@ -39,7 +34,6 @@ export default function TimeInput(props: Props) {
             sec: props.time.sec,
           })
         }
-        onFocus={props.onFocus}
       />
       <TimeInputPart
         unit="sec"
@@ -51,15 +45,19 @@ export default function TimeInput(props: Props) {
             sec: val,
           })
         }
-        onFocus={props.onFocus}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  button: {
-    borderColor: colors.accent2,
-    flexWrap: "wrap",
+  box: {
+    alignItems: "center",
+    alignSelf: "stretch",
+    borderWidth: 1,
+    flexDirection: "row",
+    justifyContent: "space-around",
+    marginVertical: 5,
+    minHeight: 50,
   },
 });
