@@ -8,15 +8,13 @@ import {
 } from "react-native";
 
 import { useTheme } from "../theme";
+import type { TimeText } from "../utils/lastRun";
 import {
   isTimeTextComplete,
   sanitizeTimeText,
   TIME_MAX,
 } from "../utils/TimeUtils";
 import InputField from "./InputField";
-
-/** The time as typed, so that an untouched field can stay empty. */
-export type TimeText = { hr: string; min: string; sec: string };
 
 type Props = {
   time: TimeText;

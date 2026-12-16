@@ -30,6 +30,15 @@ describe("app", () => {
     expect(screen.getByLabelText("km").props.value).toBe("5");
   });
 
+  it("remembers the last distance and time", async () => {
+    await type("km", "10");
+    await type("minutes", "45");
+    await screen.unmount();
+    await renderRouter("./src/app");
+    expect(screen.getByLabelText("km").props.value).toBe("10");
+    expect(screen.getByLabelText("minutes").props.value).toBe("45");
+  });
+
   it("opens settings from the gear and remembers the appearance", async () => {
     const setColorScheme = jest
       .spyOn(Appearance, "setColorScheme")

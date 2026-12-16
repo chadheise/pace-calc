@@ -2,7 +2,8 @@ import { fireEvent, render, screen } from "@testing-library/react-native";
 import { useRef, useState } from "react";
 import { Keyboard, TextInput, type TextInputInstance } from "react-native";
 
-import TimeInput, { type TimeText } from "../TimeInput";
+import type { TimeText } from "../../utils/lastRun";
+import TimeInput from "../TimeInput";
 
 // React Native's Jest setup shares one focus mock between all inputs.
 const focus: jest.Mock = (TextInput as any).prototype.focus;

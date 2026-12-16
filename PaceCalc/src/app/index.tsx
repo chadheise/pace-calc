@@ -12,9 +12,10 @@ import DistanceInput from "../components/DistanceInput";
 import Header from "../components/Header";
 import ResultBlock from "../components/ResultBlock";
 import SettingsButton from "../components/SettingsButton";
-import TimeInput, { type TimeText } from "../components/TimeInput";
+import TimeInput from "../components/TimeInput";
 import { useTheme } from "../theme";
 import { distanceStringToKm, round, type Unit } from "../utils/DistanceUtils";
+import { loadLastRun, type Run, saveLastRun } from "../utils/lastRun";
 import {
   formatSecondsAsTime,
   kmPerHour,
@@ -36,24 +37,22 @@ const RACES: { distance: string; unit: Unit }[] = [
 export default function Home() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const [entry, setEntry] = useState<{ distance: string; unit: Unit }>({
-    distance: "1",
-    unit: "mi",
-  });
-  const [timeText, setTimeText] = useState<TimeText>({
-    hr: "",
-    min: "",
-    sec: "",
-  });
+  const [run, setRun] = useState(loadLastRun);
   const hourRef = useRef<TextInputInstance>(null);
 
   const time: Time = {
-    hr: Number(timeText.hr),
-    min: Number(timeText.min),
-    sec: Number(timeText.sec),
+    hr: Number(run.time.hr),
+    min: Number(run.time.min),
+    sec: Number(run.time.sec),
   };
 
-  const km = distanceStringToKm(entry.distance, entry.unit);
+  const updateRun = (changes: Partial<Run>) => {
+    const next = { ...run, ...changes };
+    setRun(next);
+    saveLastRun(next);
+  };
+
+  const km = distanceStringToKm(run.distance, run.unit);
   const perKm = secondsPerKm(time, km);
   const perMile = secondsPerMile(time, km);
   const formatSpeed = (speed: number) =>
@@ -85,19 +84,24 @@ export default function Home() {
             <DistanceButton
               key={distance}
               label={`${distance} ${unit}`}
-              selected={entry.distance === distance && entry.unit === unit}
-              onPress={() => setEntry({ distance, unit })}
+              selected={run.distance === distance && run.unit === unit}
+              onPress={() => updateRun({ distance, unit })}
             />
           ))}
         </View>
         <DistanceInput
-          {...entry}
-          onChange={(distance, unit) => setEntry({ distance, unit })}
+          distance={run.distance}
+          unit={run.unit}
+          onChange={(distance, unit) => updateRun({ distance, unit })}
           onNext={() => hourRef.current?.focus()}
         />
 
         <Header title="Time" />
-        <TimeInput time={timeText} onChange={setTimeText} hourRef={hourRef} />
+        <TimeInput
+          time={run.time}
+          onChange={(time) => updateRun({ time })}
+          hourRef={hourRef}
+        />
 
         <Header title="Pace" />
         <View style={styles.results}>
