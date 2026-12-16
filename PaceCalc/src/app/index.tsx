@@ -103,27 +103,32 @@ export default function Home() {
           hourRef={hourRef}
         />
 
+        <View style={styles.sectionGap} />
         <Header title="Pace" />
         <View style={styles.results}>
           <ResultBlock
             label="min/mi"
             value={formatSecondsAsTime(perMile)}
             color={colors.pace}
+            labelLast
           />
           <ResultBlock
             label="min/km"
             value={formatSecondsAsTime(perKm)}
             color={colors.pace}
+            labelLast
           />
           <ResultBlock
             label="mi/hr"
             value={formatSpeed(milesPerHour(time, km))}
             color={colors.pace}
+            labelLast
           />
           <ResultBlock
             label="km/hr"
             value={formatSpeed(kmPerHour(time, km))}
             color={colors.pace}
+            labelLast
           />
         </View>
 
@@ -156,6 +161,9 @@ const styles = StyleSheet.create({
     maxWidth: 600,
     paddingHorizontal: 16,
     width: "100%",
+  },
+  sectionGap: {
+    height: 14,
   },
   presets: {
     flexDirection: "row",
