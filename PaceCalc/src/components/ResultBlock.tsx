@@ -17,7 +17,7 @@ export default function ResultBlock({ label, value, color }: Props) {
     <View
       accessible
       accessibilityLabel={`${label}: ${value}`}
-      style={[styles.block, { borderBottomColor: colors.surface, width }]}
+      style={[styles.block, { borderBottomColor: colors.border, width }]}
     >
       <Text style={[styles.label, { color: colors.muted }]}>{label}</Text>
       <Text

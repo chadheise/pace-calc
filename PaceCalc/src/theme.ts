@@ -6,7 +6,7 @@ const STORAGE_KEY = "colorScheme";
 const dark = {
   background: "#282828",
   surface: "#383838",
-  border: "#8A8A8A",
+  border: "#4A4A4A",
   text: "#FFFFFF",
   muted: "#B8B8B8",
   distance: "#51DB96",
@@ -16,15 +16,15 @@ const dark = {
 };
 
 const light: typeof dark = {
-  background: "#FFFFFF",
-  surface: "#F1F2F4",
-  border: "#85898F",
+  background: "#E4E6E9",
+  surface: "#F3F4F6",
+  border: "#C4C8CD",
   text: "#1A1A1A",
-  muted: "#5F6368",
-  distance: "#0B7A4B",
-  time: "#C7352C",
-  pace: "#0A7285",
-  race: "#A35200",
+  muted: "#55595F",
+  distance: "#086B41",
+  time: "#B52D25",
+  pace: "#08657A",
+  race: "#8F4700",
 };
 
 /** Colors for the current light/dark mode. Re-renders when the mode changes. */
