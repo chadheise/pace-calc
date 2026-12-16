@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 
 import { useTheme } from "../theme";
 
@@ -11,11 +11,13 @@ type Props = {
 /** A read-only result. Deliberately unboxed so only inputs look tappable. */
 export default function ResultBlock({ label, value, color }: Props) {
   const { colors } = useTheme();
+  // Two columns normally, one when the phone is set to a large text size.
+  const width = useWindowDimensions().fontScale > 1.3 ? "100%" : "47%";
   return (
     <View
       accessible
       accessibilityLabel={`${label}: ${value}`}
-      style={[styles.block, { borderBottomColor: colors.surface }]}
+      style={[styles.block, { borderBottomColor: colors.surface, width }]}
     >
       <Text style={[styles.label, { color: colors.muted }]}>{label}</Text>
       <Text
@@ -38,7 +40,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     minHeight: 40,
     paddingVertical: 4,
-    width: "47%",
   },
   label: {
     fontSize: 15,

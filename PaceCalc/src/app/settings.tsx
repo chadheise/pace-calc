@@ -14,6 +14,7 @@ export default function Settings() {
         <Text style={[styles.label, { color: colors.text }]}>Dark mode</Text>
         <Switch
           accessibilityLabel="Dark mode"
+          style={styles.switch}
           value={isDark}
           onValueChange={setDarkMode}
         />
@@ -41,5 +42,9 @@ const styles = StyleSheet.create({
   label: {
     flexShrink: 1,
     fontSize: 17,
+  },
+  // Switch otherwise aligns itself to the top of the row.
+  switch: {
+    alignSelf: "center",
   },
 });

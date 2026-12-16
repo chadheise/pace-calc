@@ -18,6 +18,7 @@ export default function SettingsButton() {
       style={({ pressed }) => [
         styles.button,
         {
+          backgroundColor: colors.background,
           bottom: Math.max(insets.bottom, 8),
           right: insets.right + 8,
           opacity: pressed ? 0.5 : 1,
@@ -36,6 +37,7 @@ export default function SettingsButton() {
 const styles = StyleSheet.create({
   button: {
     alignItems: "center",
+    borderRadius: 22,
     height: 44,
     justifyContent: "center",
     position: "absolute",
