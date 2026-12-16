@@ -1,0 +1,94 @@
+import { SymbolView } from "expo-symbols";
+import { useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+
+import {
+  type Appearance,
+  getAppearance,
+  setAppearance,
+  useTheme,
+} from "../theme";
+
+const OPTIONS: { value: Appearance; label: string }[] = [
+  { value: "auto", label: "Auto (match phone)" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
+
+export default function Settings() {
+  const { colors } = useTheme();
+  const [appearance, setSelected] = useState(getAppearance);
+
+  return (
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={styles.content}
+    >
+      <Text
+        accessibilityRole="header"
+        style={[styles.header, { color: colors.muted }]}
+      >
+        Appearance
+      </Text>
+      <View style={[styles.group, { backgroundColor: colors.surface }]}>
+        {OPTIONS.map(({ value, label }, index) => (
+          <Pressable
+            key={value}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: appearance === value }}
+            onPress={() => {
+              setAppearance(value);
+              setSelected(value);
+            }}
+            style={({ pressed }) => [
+              styles.row,
+              index > 0 && {
+                borderTopColor: colors.border,
+                borderTopWidth: StyleSheet.hairlineWidth,
+              },
+              { opacity: pressed ? 0.5 : 1 },
+            ]}
+          >
+            <Text style={[styles.label, { color: colors.text }]}>{label}</Text>
+            {appearance === value && (
+              <SymbolView
+                name={{ ios: "checkmark", android: "check" }}
+                size={20}
+                tintColor={colors.distance}
+              />
+            )}
+          </Pressable>
+        ))}
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    alignSelf: "center",
+    maxWidth: 600,
+    padding: 16,
+    width: "100%",
+  },
+  header: {
+    fontSize: 15,
+    marginBottom: 8,
+    marginLeft: 16,
+  },
+  group: {
+    borderRadius: 12,
+    paddingHorizontal: 16,
+  },
+  row: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    minHeight: 52,
+    paddingVertical: 8,
+  },
+  label: {
+    flexShrink: 1,
+    fontSize: 17,
+  },
+});

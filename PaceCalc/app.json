@@ -3,40 +3,57 @@
     "name": "Pace Calc",
     "slug": "pace-calc",
     "description": "App for quickly calculating and converting running paces to different distances and units",
-    "privacy": "public",
-    "platforms": [
-      "ios",
-      "android"
-    ],
+    "platforms": ["ios", "android"],
     "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#282828"
-    },
-    "updates": {
-      "fallbackToCacheTimeout": 0
-    },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
     "ios": {
       "bundleIdentifier": "com.manorllc.paceCalc",
       "buildNumber": "1.0.3",
       "supportsTablet": false,
-      "usesIcloudStorage": false
+      "usesIcloudStorage": false,
+      "icon": {
+        "light": "./assets/icon.png",
+        "dark": "./assets/icon-ios-dark.png",
+        "tinted": "./assets/icon-ios-tinted.png"
+      }
     },
     "android": {
       "package": "com.manorllc.paceCalc",
-      "versionCode": 1
-    },
-    "androidStatusBar": {
-      "backgroundColor": "#282828",
-      "barStyle": "light-content"
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-android-foreground.png",
+        "monochromeImage": "./assets/icon-android-monochrome.png",
+        "backgroundColor": "#282828"
+      }
     },
     "primaryColor": "#282828",
-    "githubUrl": "https://github.com/chadheise/pace-calc"
+    "githubUrl": "https://github.com/chadheise/pace-calc",
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-light.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#E4E6E9",
+          "dark": {
+            "image": "./assets/icon-ios-dark.png",
+            "backgroundColor": "#282828"
+          }
+        }
+      ],
+      "expo-status-bar",
+      "expo-router",
+      "expo-font",
+      "expo-sqlite",
+      "expo-asset"
+    ],
+    "userInterfaceStyle": "automatic",
+    "scheme": "pacecalc",
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
   }
 }

@@ -1,9 +1,27 @@
-node_modules/**/*
-.expo/*
-npm-debug.*
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+expo-env.d.ts
+
+# Generated native folders
+/ios
+/android
+
+# Credentials
 *.jks
+*.p8
 *.p12
 *.key
 *.mobileprovision
-yarn.lock
-package-lock.json
+
+# Local env files
+.env*.local
+
+# Debug
+npm-debug.*
+
+# macOS
+.DS_Store
