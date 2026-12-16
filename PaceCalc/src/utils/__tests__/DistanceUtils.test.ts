@@ -47,6 +47,11 @@ describe("display strings", () => {
     expect(distanceStringToMiString("5", "km")).toBe("3.11");
   });
 
+  it("stays empty when nothing is entered", () => {
+    expect(distanceStringToKmString("", "mi")).toBe("");
+    expect(distanceStringToMiString("", "km")).toBe("");
+  });
+
   it("leaves the entered unit as typed", () => {
     expect(distanceStringToKmString("10.", "km")).toBe("10.");
     expect(distanceStringToMiString("13.1", "mi")).toBe("13.1");
@@ -64,6 +69,10 @@ describe("sanitizeDistanceText", () => {
     [".5", "0.5"],
     ["13.123", "13.12"],
     ["1.999", "1.99"],
+    ["5,5", "5.5"],
+    [",5", "0.5"],
+    ["1a2", "12"],
+    ["12345", "1234"],
   ])("%p -> %p", (input, expected) => {
     expect(sanitizeDistanceText(input)).toBe(expected);
   });

@@ -1,8 +1,9 @@
 import {
   formatSecondsAsTime,
-  isValidTime,
+  isTimeTextComplete,
   kmPerHour,
   milesPerHour,
+  sanitizeTimeText,
   secondsPerKm,
   secondsPerMile,
 } from "../TimeUtils";
@@ -65,24 +66,29 @@ describe("formatSecondsAsTime", () => {
   });
 });
 
-describe("isValidTime", () => {
-  it.each([[time(0, 0, 0)], [time(0, 7, 0)], [time(99, 59, 59)]])(
-    "accepts %p",
-    (t) => {
-      expect(isValidTime(t)).toBe(true);
-    },
-  );
-
+describe("sanitizeTimeText", () => {
   it.each([
-    [time(100, 0, 0)],
-    [time(0, 60, 0)],
-    [time(0, 0, 60)],
-    [time(-1, 0, 0)],
-    [time(0, -1, 0)],
-    [time(0, 0, -1)],
-    [time(0, NaN, 0)],
-  ])("rejects %p", (t) => {
-    expect(isValidTime(t)).toBe(false);
+    ["", "5", 59, ""],
+    ["59", "5", 59, "59"],
+    ["60", "6", 59, "6"],
+    ["99", "9", 99, "99"],
+    ["1.", "1", 59, "1"],
+    ["-5", "", 59, "5"],
+  ])("%p after %p (max %p) -> %p", (text, previous, max, expected) => {
+    expect(sanitizeTimeText(text, previous, max)).toBe(expected);
+  });
+});
+
+describe("isTimeTextComplete", () => {
+  it.each([
+    ["", 59, false],
+    ["5", 59, false],
+    ["6", 59, true],
+    ["0", 59, false],
+    ["05", 59, true],
+    ["9", 99, false],
+  ])("%p (max %p) -> %p", (text, max, expected) => {
+    expect(isTimeTextComplete(text, max)).toBe(expected);
   });
 });
 

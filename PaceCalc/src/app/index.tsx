@@ -1,5 +1,10 @@
-import { useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { useRef, useState } from "react";
+import {
+  ScrollView,
+  StyleSheet,
+  type TextInputInstance,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import DistanceButton from "../components/DistanceButton";
@@ -7,18 +12,11 @@ import DistanceInput from "../components/DistanceInput";
 import Header from "../components/Header";
 import ResultBlock from "../components/ResultBlock";
 import SettingsButton from "../components/SettingsButton";
-import TimeInput from "../components/TimeInput";
+import TimeInput, { type TimeText } from "../components/TimeInput";
 import { useTheme } from "../theme";
-import {
-  distanceStringToKm,
-  distanceStringToKmString,
-  distanceStringToMiString,
-  round,
-  type Unit,
-} from "../utils/DistanceUtils";
+import { distanceStringToKm, round, type Unit } from "../utils/DistanceUtils";
 import {
   formatSecondsAsTime,
-  isValidTime,
   kmPerHour,
   milesPerHour,
   secondsPerKm,
@@ -42,7 +40,18 @@ export default function Home() {
     distance: "1",
     unit: "mi",
   });
-  const [time, setTime] = useState<Time>({ hr: 0, min: 0, sec: 0 });
+  const [timeText, setTimeText] = useState<TimeText>({
+    hr: "",
+    min: "",
+    sec: "",
+  });
+  const hourRef = useRef<TextInputInstance>(null);
+
+  const time: Time = {
+    hr: Number(timeText.hr),
+    min: Number(timeText.min),
+    sec: Number(timeText.sec),
+  };
 
   const km = distanceStringToKm(entry.distance, entry.unit);
   const perKm = secondsPerKm(time, km);
@@ -82,21 +91,13 @@ export default function Home() {
           ))}
         </View>
         <DistanceInput
-          distance={distanceStringToMiString(entry.distance, entry.unit)}
-          unit="mi"
-          onChange={(distance) => setEntry({ distance, unit: "mi" })}
-        />
-        <DistanceInput
-          distance={distanceStringToKmString(entry.distance, entry.unit)}
-          unit="km"
-          onChange={(distance) => setEntry({ distance, unit: "km" })}
+          {...entry}
+          onChange={(distance, unit) => setEntry({ distance, unit })}
+          onNext={() => hourRef.current?.focus()}
         />
 
         <Header title="Time" />
-        <TimeInput
-          time={time}
-          onChange={(next) => isValidTime(next) && setTime(next)}
-        />
+        <TimeInput time={timeText} onChange={setTimeText} hourRef={hourRef} />
 
         <Header title="Pace" />
         <View style={styles.results}>

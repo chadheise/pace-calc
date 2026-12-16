@@ -1,72 +1,58 @@
-import { useRef } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
-import {
-  StyleSheet,
-  Text,
-  TextInput,
-  type TextInputInstance,
-  TouchableOpacity,
-  View,
-} from "react-native";
-
-import { sanitizeDistanceText } from "../utils/DistanceUtils";
 import { useTheme } from "../theme";
+import {
+  distanceStringToKmString,
+  distanceStringToMiString,
+  sanitizeDistanceText,
+  type Unit,
+} from "../utils/DistanceUtils";
+import InputField from "./InputField";
 
 type Props = {
   distance: string;
-  unit: "km" | "mi";
-  onChange: (distance: string) => void;
+  unit: Unit;
+  onChange: (distance: string, unit: Unit) => void;
+  onNext: () => void;
 };
 
+/** Miles and kilometers side by side. Editing either one updates the other. */
 export default function DistanceInput(props: Props) {
+  const { distance, unit, onChange, onNext } = props;
   const { colors } = useTheme();
-  const inputRef = useRef<TextInputInstance>(null);
-
-  const focusTextInput = () => {
-    inputRef.current?.focus();
-  };
-
-  const onChangeText = (text: string) => {
-    text = sanitizeDistanceText(text);
-    props.onChange(text);
-  };
-
-  const textInputValue = sanitizeDistanceText(props.distance);
+  const shared = {
+    color: colors.distance,
+    keyboardType: "decimal-pad",
+    onSubmitEditing: onNext,
+    returnKeyType: "next",
+  } as const;
 
   return (
-    <TouchableOpacity
-      onPress={focusTextInput}
-      style={[styles.box, { borderColor: colors.distance }]}
-    >
-      <View style={styles.wrapper}>
-        <TextInput
-          keyboardAppearance="dark"
-          keyboardType="numeric"
-          ref={inputRef}
-          returnKeyType="done"
-          onChangeText={onChangeText}
-          style={styles.hiddenInput}
-          value={textInputValue}
-        />
-        <Text style={[styles.text, { color: colors.distance }]}>
-          {textInputValue} {props.unit}
-        </Text>
-      </View>
-    </TouchableOpacity>
+    <View style={styles.row}>
+      <InputField
+        {...shared}
+        label="miles"
+        value={distanceStringToMiString(distance, unit)}
+        onChangeText={(text) => onChange(sanitizeDistanceText(text), "mi")}
+      />
+      <Text style={[styles.equals, { color: colors.muted }]}>=</Text>
+      <InputField
+        {...shared}
+        label="km"
+        value={distanceStringToKmString(distance, unit)}
+        onChangeText={(text) => onChange(sanitizeDistanceText(text), "km")}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  box: {
+  row: {
     alignItems: "center",
-    alignSelf: "stretch",
-    borderWidth: 1,
     flexDirection: "row",
-    justifyContent: "space-around",
-    marginVertical: 5,
-    minHeight: 50,
+    gap: 8,
   },
-  hiddenInput: { height: 0, width: 0 },
-  wrapper: { flexDirection: "row" },
-  text: { fontSize: 28 },
+  equals: {
+    fontSize: 22,
+  },
 });

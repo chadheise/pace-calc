@@ -3,10 +3,7 @@
     "name": "Pace Calc",
     "slug": "pace-calc",
     "description": "App for quickly calculating and converting running paces to different distances and units",
-    "platforms": [
-      "ios",
-      "android"
-    ],
+    "platforms": ["ios", "android"],
     "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -44,7 +41,8 @@
       ],
       "expo-router",
       "expo-font",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-asset"
     ],
     "userInterfaceStyle": "automatic",
     "scheme": "pacecalc",

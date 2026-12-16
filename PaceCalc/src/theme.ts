@@ -6,6 +6,7 @@ const STORAGE_KEY = "colorScheme";
 const dark = {
   background: "#282828",
   surface: "#383838",
+  border: "#8A8A8A",
   text: "#FFFFFF",
   muted: "#B8B8B8",
   distance: "#51DB96",
@@ -17,6 +18,7 @@ const dark = {
 const light: typeof dark = {
   background: "#FFFFFF",
   surface: "#F1F2F4",
+  border: "#85898F",
   text: "#1A1A1A",
   muted: "#5F6368",
   distance: "#0B7A4B",

@@ -6,15 +6,22 @@ export type Time = {
   sec: number;
 };
 
-export function isValidTime(time: Time): boolean {
-  return (
-    0 <= time.hr &&
-    time.hr < 100 &&
-    0 <= time.min &&
-    time.min < 60 &&
-    0 <= time.sec &&
-    time.sec < 60
-  );
+/** Largest value each part of a time can have. */
+export const TIME_MAX: Time = { hr: 99, min: 59, sec: 59 };
+
+/** Cleans up typed text, keeping the previous text if it would be too big. */
+export function sanitizeTimeText(
+  text: string,
+  previous: string,
+  max: number,
+): string {
+  const digits = text.replace(/\D/g, "").slice(0, 2);
+  return Number(digits) > max ? previous : digits;
+}
+
+/** True when no further digit could be typed, e.g. "12", or "7" minutes. */
+export function isTimeTextComplete(text: string, max: number): boolean {
+  return text.length === 2 || Number(text) * 10 > max;
 }
 
 export function secondsPerKm(time: Time, distanceInKm: number): number {
