@@ -31,7 +31,10 @@ export default function InputField({ label, color, ref, ...props }: Props) {
         styles.field,
         {
           backgroundColor: colors.surface,
-          borderColor: focused ? color : colors.border,
+          borderColor: color,
+          // Thicker while editing; the padding keeps the layout from shifting.
+          borderWidth: focused ? 3 : 1,
+          padding: focused ? 5 : 7,
         },
       ]}
     >
@@ -65,10 +68,7 @@ const styles = StyleSheet.create({
   field: {
     alignItems: "center",
     borderRadius: 12,
-    borderWidth: 2,
     flex: 1,
-    paddingHorizontal: 4,
-    paddingVertical: 8,
   },
   input: {
     fontSize: 28,
