@@ -1,10 +1,10 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
-import { restoreColorScheme, useTheme } from "../theme";
+import { restoreAppearance, useTheme } from "../theme";
 
 // Runs before the first render so the app never flashes the wrong colors.
-restoreColorScheme();
+restoreAppearance();
 
 export default function Layout() {
   const { isDark, colors } = useTheme();

@@ -1,5 +1,5 @@
 import Storage from "expo-sqlite/kv-store";
-import { Appearance, useColorScheme } from "react-native";
+import { Appearance as NativeAppearance, useColorScheme } from "react-native";
 
 const STORAGE_KEY = "colorScheme";
 
@@ -33,17 +33,21 @@ export function useTheme() {
   return { isDark, colors: isDark ? dark : light };
 }
 
-/** Switches the whole app, including native UI, and remembers the choice. */
-export function setDarkMode(isDark: boolean) {
-  const scheme = isDark ? "dark" : "light";
-  Appearance.setColorScheme(scheme);
-  Storage.setItemSync(STORAGE_KEY, scheme);
+export type Appearance = "auto" | "light" | "dark";
+
+/** The saved choice. "auto", the default, follows the phone's setting. */
+export function getAppearance(): Appearance {
+  const saved = Storage.getItemSync(STORAGE_KEY);
+  return saved === "light" || saved === "dark" ? saved : "auto";
 }
 
-/** Applies the saved choice. Until one is made, the app follows the phone. */
-export function restoreColorScheme() {
-  const saved = Storage.getItemSync(STORAGE_KEY);
-  if (saved === "dark" || saved === "light") {
-    Appearance.setColorScheme(saved);
-  }
+/** Switches the whole app, including native UI, and remembers the choice. */
+export function setAppearance(appearance: Appearance) {
+  NativeAppearance.setColorScheme(appearance);
+  Storage.setItemSync(STORAGE_KEY, appearance);
+}
+
+/** Applies the saved choice when the app starts. */
+export function restoreAppearance() {
+  NativeAppearance.setColorScheme(getAppearance());
 }

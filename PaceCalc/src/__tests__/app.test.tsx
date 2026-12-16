@@ -7,6 +7,7 @@ const type = (label: string, text: string) =>
 
 describe("app", () => {
   beforeEach(async () => {
+    Storage.clearSync();
     await renderRouter("./src/app");
   });
 
@@ -29,14 +30,22 @@ describe("app", () => {
     expect(screen.getByLabelText("km").props.value).toBe("5");
   });
 
-  it("opens settings from the gear and remembers dark mode", async () => {
+  it("opens settings from the gear and remembers the appearance", async () => {
     const setColorScheme = jest
       .spyOn(Appearance, "setColorScheme")
       .mockImplementation(() => {});
     await fireEvent.press(screen.getByRole("button", { name: "Settings" }));
     expect(screen).toHavePathname("/settings");
-    await fireEvent(screen.getByLabelText("Dark mode"), "valueChange", true);
-    expect(setColorScheme).toHaveBeenCalledWith("dark");
-    expect(Storage.setItemSync).toHaveBeenCalledWith("colorScheme", "dark");
+    expect(screen.getByRole("radio", { name: /^Auto/ })).toBeChecked();
+
+    for (const [name, value] of [
+      ["Dark", "dark"],
+      [/^Auto/, "auto"],
+    ] as const) {
+      await fireEvent.press(screen.getByRole("radio", { name }));
+      expect(screen.getByRole("radio", { name })).toBeChecked();
+      expect(setColorScheme).toHaveBeenLastCalledWith(value);
+      expect(Storage.getItemSync("colorScheme")).toBe(value);
+    }
   });
 });
