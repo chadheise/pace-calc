@@ -1,14 +1,10 @@
-/*
- * @flow strict
- */
-import React, { Component, useRef } from "react";
+import { useRef } from "react";
 
 import {
-  AppRegistry,
-  Button,
   StyleSheet,
   Text,
   TextInput,
+  type TextInputInstance,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -17,17 +13,17 @@ import { sanitizeDistanceText } from "../utils/DistanceUtils";
 import { colors, sharedStyles } from "../utils/styles";
 
 type Props = {
-  distance: string,
-  unit: "km" | "mi",
-  onChange: (distance: string) => void,
-  onFocus: () => void,
+  distance: string;
+  unit: "km" | "mi";
+  onChange: (distance: string) => void;
+  onFocus: () => void;
 };
 
-export default function DistanceInput(props: Props): React.Node {
-  const inputRef = useRef<TextInput>(null);
+export default function DistanceInput(props: Props) {
+  const inputRef = useRef<TextInputInstance>(null);
 
   const focusTextInput = () => {
-    inputRef.current.focus();
+    inputRef.current?.focus();
     props.onFocus();
   };
 
@@ -69,5 +65,3 @@ const styles = StyleSheet.create({
     color: colors.accent1,
   },
 });
-
-AppRegistry.registerComponent("DistanceInput", () => DistanceInput);

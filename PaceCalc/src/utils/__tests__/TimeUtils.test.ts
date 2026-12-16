@@ -8,7 +8,7 @@ import {
 } from "../TimeUtils";
 import { distanceStringToKm } from "../DistanceUtils";
 
-const time = (hr, min, sec) => ({ hr, min, sec });
+const time = (hr: number, min: number, sec: number) => ({ hr, min, sec });
 
 describe("formatSecondsAsTime", () => {
   describe("rounding rolls over instead of showing :60", () => {
@@ -66,13 +66,12 @@ describe("formatSecondsAsTime", () => {
 });
 
 describe("isValidTime", () => {
-  it.each([
-    [time(0, 0, 0)],
-    [time(0, 7, 0)],
-    [time(99, 59, 59)],
-  ])("accepts %p", (t) => {
-    expect(isValidTime(t)).toBe(true);
-  });
+  it.each([[time(0, 0, 0)], [time(0, 7, 0)], [time(99, 59, 59)]])(
+    "accepts %p",
+    (t) => {
+      expect(isValidTime(t)).toBe(true);
+    },
+  );
 
   it.each([
     [time(100, 0, 0)],
@@ -91,17 +90,13 @@ describe("pace and speed", () => {
   it("1 mi in 7:00 is exactly 420 s/mi", () => {
     const km = distanceStringToKm("1", "mi");
     expect(secondsPerMile(time(0, 7, 0), km)).toBeCloseTo(420, 6);
-    expect(formatSecondsAsTime(secondsPerMile(time(0, 7, 0), km))).toBe(
-      "7:00"
-    );
+    expect(formatSecondsAsTime(secondsPerMile(time(0, 7, 0), km))).toBe("7:00");
   });
 
   it("1 km in 5:00 is 5:00 /km and 8:03 /mi", () => {
     const km = distanceStringToKm("1", "km");
     expect(formatSecondsAsTime(secondsPerKm(time(0, 5, 0), km))).toBe("5:00");
-    expect(formatSecondsAsTime(secondsPerMile(time(0, 5, 0), km))).toBe(
-      "8:03"
-    );
+    expect(formatSecondsAsTime(secondsPerMile(time(0, 5, 0), km))).toBe("8:03");
   });
 
   it("projects a marathon from a 7:00 mile without rounding drift", () => {
@@ -113,9 +108,7 @@ describe("pace and speed", () => {
 
   it("a 3:00:00 marathon is 6:52 /mi", () => {
     const km = distanceStringToKm("26.2", "mi");
-    expect(formatSecondsAsTime(secondsPerMile(time(3, 0, 0), km))).toBe(
-      "6:52"
-    );
+    expect(formatSecondsAsTime(secondsPerMile(time(3, 0, 0), km))).toBe("6:52");
   });
 
   it("10 km in 1 hr is 10 km/hr and ~6.21 mi/hr", () => {

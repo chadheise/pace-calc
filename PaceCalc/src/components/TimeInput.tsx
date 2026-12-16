@@ -1,26 +1,17 @@
-/* @flow strict */
 import type { Time } from "../utils/TimeUtils";
 
 import { colors, sharedStyles } from "../utils/styles";
 import TimeInputPart from "./TimeInputPart";
-import React, { Component, useRef } from "react";
-import {
-  AppRegistry,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { type LayoutChangeEvent, StyleSheet, View } from "react-native";
 
 type Props = {
-  time: Time,
-  onChange: (Time) => void,
-  onFocus: () => void,
-  onLayout: ({ nativeEvent: LayoutEvent }) => void,
+  time: Time;
+  onChange: (time: Time) => void;
+  onFocus: () => void;
+  onLayout: (event: LayoutChangeEvent) => void;
 };
 
-export default function TimeInput(props: Props): React.Node {
+export default function TimeInput(props: Props) {
   return (
     <View
       onLayout={props.onLayout}
@@ -72,5 +63,3 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
   },
 });
-
-AppRegistry.registerComponent("TimeInput", () => TimeInput);

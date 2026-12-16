@@ -1,25 +1,14 @@
-/*
- * @flow strict
- */
-import React, { Component } from "react";
-import {
-  AppRegistry,
-  Button,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { colors } from "../utils/styles";
 
 type Props = {
-  distance: number,
-  unit: "km" | "mi",
-  onPress: (void) => {},
+  distance: number;
+  unit: "km" | "mi";
+  onPress: () => void;
 };
 
-export default function DistanceButton(props: Props): React.Node {
+export default function DistanceButton(props: Props) {
   const text = props.distance.toString() + " " + props.unit;
   return (
     <View>
@@ -42,5 +31,3 @@ const styles = StyleSheet.create({
     color: colors.accent1,
   },
 });
-
-AppRegistry.registerComponent("DistanceButton", () => DistanceButton);

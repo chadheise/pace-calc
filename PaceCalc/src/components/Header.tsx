@@ -1,23 +1,12 @@
-/*
- * @flow strict
- */
-import React, { Component } from "react";
-import {
-  AppRegistry,
-  Button,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import { colors } from "../utils/styles";
 
 type Props = {
-  title: string,
+  title: string;
 };
 
-export default function Header(props: Props): React.Node {
+export default function Header(props: Props) {
   return (
     <View style={styles.container}>
       <Text style={styles.header}>{props.title}</Text>
@@ -36,5 +25,3 @@ const styles = StyleSheet.create({
     color: colors.primary,
   },
 });
-
-AppRegistry.registerComponent("Header", () => Header);

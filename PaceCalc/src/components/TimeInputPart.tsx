@@ -1,13 +1,9 @@
-/*
- * @flow strict
- */
-import React, { Component, useRef } from "react";
+import { useRef } from "react";
 import {
-  AppRegistry,
-  Button,
   StyleSheet,
   Text,
   TextInput,
+  type TextInputInstance,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -15,17 +11,17 @@ import {
 import { colors, sharedStyles } from "../utils/styles";
 
 type Props = {
-  unit: "hr" | "min" | "sec",
-  value: number,
-  onChange: (number) => void,
-  onFocus: () => void,
+  unit: "hr" | "min" | "sec";
+  value: number;
+  onChange: (value: number) => void;
+  onFocus: () => void;
 };
 
 export default function TimeInputPart(props: Props) {
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
 
   const focusTextInput = () => {
-    inputRef.current.focus();
+    inputRef.current?.focus();
     props.onFocus();
   };
 
@@ -63,5 +59,3 @@ const styles = StyleSheet.create({
     color: colors.accent2,
   },
 });
-
-AppRegistry.registerComponent("TimeInputPart", () => TimeInputPart);

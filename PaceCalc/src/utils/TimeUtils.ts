@@ -1,13 +1,9 @@
-/*
- * @flow strict
- */
-
 import { kmToMiles } from "./DistanceUtils";
 
 export type Time = {
-  hr: number,
-  min: number,
-  sec: number,
+  hr: number;
+  min: number;
+  sec: number;
 };
 
 export function isValidTime(time: Time): boolean {
@@ -71,21 +67,13 @@ function secondsToMinutes(seconds: number): number {
   return Math.trunc(seconds / 60);
 }
 
-function formatTime(sec: ?number, min: ?number, hr: ?number): string {
+function formatTime(sec: number, min: number, hr: number): string {
+  const pad = (value: number) => value.toString().padStart(2, "0");
   if (hr) {
-    if (min < 10) {
-      min = "0" + min.toString();
-    }
-    if (sec < 10) {
-      sec = "0" + sec;
-    }
-    return hr + ":" + min + ":" + sec;
-  } else if (min) {
-    if (sec < 10) {
-      sec = "0" + sec;
-    }
-    return min + ":" + sec;
+    return `${hr}:${pad(min)}:${pad(sec)}`;
   }
-
-  return sec + " sec";
+  if (min) {
+    return `${min}:${pad(sec)}`;
+  }
+  return `${sec} sec`;
 }
