@@ -6,6 +6,7 @@ import DistanceButton from "../components/DistanceButton";
 import DistanceInput from "../components/DistanceInput";
 import Header from "../components/Header";
 import ResultBlock from "../components/ResultBlock";
+import SettingsButton from "../components/SettingsButton";
 import TimeInput from "../components/TimeInput";
 import { useTheme } from "../theme";
 import {
@@ -135,6 +136,7 @@ export default function Home() {
           ))}
         </View>
       </ScrollView>
+      <SettingsButton />
     </View>
   );
 }

@@ -1,7 +1,10 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
-import { useTheme } from "../theme";
+import { restoreColorScheme, useTheme } from "../theme";
+
+// Runs before the first render so the app never flashes the wrong colors.
+restoreColorScheme();
 
 export default function Layout() {
   const { isDark, colors } = useTheme();
@@ -26,6 +29,7 @@ export default function Layout() {
           name="index"
           options={{ title: "Pace Calc", headerShown: false }}
         />
+        <Stack.Screen name="settings" options={{ title: "Settings" }} />
       </Stack>
     </ThemeProvider>
   );

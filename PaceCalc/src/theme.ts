@@ -1,4 +1,7 @@
-import { useColorScheme } from "react-native";
+import Storage from "expo-sqlite/kv-store";
+import { Appearance, useColorScheme } from "react-native";
+
+const STORAGE_KEY = "colorScheme";
 
 const dark = {
   background: "#282828",
@@ -26,4 +29,19 @@ const light: typeof dark = {
 export function useTheme() {
   const isDark = useColorScheme() === "dark";
   return { isDark, colors: isDark ? dark : light };
+}
+
+/** Switches the whole app, including native UI, and remembers the choice. */
+export function setDarkMode(isDark: boolean) {
+  const scheme = isDark ? "dark" : "light";
+  Appearance.setColorScheme(scheme);
+  Storage.setItemSync(STORAGE_KEY, scheme);
+}
+
+/** Applies the saved choice. Until one is made, the app follows the phone. */
+export function restoreColorScheme() {
+  const saved = Storage.getItemSync(STORAGE_KEY);
+  if (saved === "dark" || saved === "light") {
+    Appearance.setColorScheme(saved);
+  }
 }

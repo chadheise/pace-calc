@@ -43,7 +43,8 @@
         }
       ],
       "expo-router",
-      "expo-font"
+      "expo-font",
+      "expo-sqlite"
     ],
     "userInterfaceStyle": "automatic",
     "scheme": "pacecalc",
