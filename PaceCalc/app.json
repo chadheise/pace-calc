@@ -3,7 +3,10 @@
     "name": "Pace Calc",
     "slug": "pace-calc",
     "description": "App for quickly calculating and converting running paces to different distances and units",
-    "platforms": ["ios", "android"],
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,13 +14,19 @@
       "bundleIdentifier": "com.manorllc.paceCalc",
       "buildNumber": "1.0.3",
       "supportsTablet": false,
-      "usesIcloudStorage": false
+      "usesIcloudStorage": false,
+      "icon": {
+        "light": "./assets/icon-ios-light.png",
+        "dark": "./assets/icon-ios-dark.png",
+        "tinted": "./assets/icon-ios-tinted.png"
+      }
     },
     "android": {
       "package": "com.manorllc.paceCalc",
       "versionCode": 1,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/icon.png",
+        "foregroundImage": "./assets/icon-android-foreground.png",
+        "monochromeImage": "./assets/icon-android-monochrome.png",
         "backgroundColor": "#282828"
       }
     },
@@ -27,18 +36,17 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/icon.png",
+          "image": "./assets/splash-light.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#282828"
+          "backgroundColor": "#FFFFFF",
+          "dark": {
+            "image": "./assets/icon-ios-dark.png",
+            "backgroundColor": "#282828"
+          }
         }
       ],
-      [
-        "expo-status-bar",
-        {
-          "style": "light"
-        }
-      ],
+      "expo-status-bar",
       "expo-router",
       "expo-font",
       "expo-sqlite",
