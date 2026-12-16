@@ -3,7 +3,6 @@
     "name": "Pace Calc",
     "slug": "pace-calc",
     "description": "App for quickly calculating and converting running paces to different distances and units",
-    "privacy": "public",
     "platforms": [
       "ios",
       "android"
@@ -11,17 +10,6 @@
     "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#282828"
-    },
-    "updates": {
-      "fallbackToCacheTimeout": 0
-    },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
     "ios": {
       "bundleIdentifier": "com.manorllc.paceCalc",
       "buildNumber": "1.0.3",
@@ -30,13 +18,30 @@
     },
     "android": {
       "package": "com.manorllc.paceCalc",
-      "versionCode": 1
-    },
-    "androidStatusBar": {
-      "backgroundColor": "#282828",
-      "barStyle": "light-content"
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#282828"
+      }
     },
     "primaryColor": "#282828",
-    "githubUrl": "https://github.com/chadheise/pace-calc"
+    "githubUrl": "https://github.com/chadheise/pace-calc",
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#282828"
+        }
+      ],
+      [
+        "expo-status-bar",
+        {
+          "style": "light"
+        }
+      ]
+    ]
   }
 }

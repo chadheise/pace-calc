@@ -1,3 +1,4 @@
+import { StatusBar } from "expo-status-bar";
 import React, { Component, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
@@ -8,7 +9,7 @@ import PaceBlock from "./src/components/PaceBlock";
 import SmallBlock from "./src/components/SmallBlock";
 import TimeInput from "./src/components/TimeInput";
 
-import type Time from "./src/utils/TimeUtils";
+import type { Time } from "./src/utils/TimeUtils";
 
 import {
   round,
@@ -83,6 +84,7 @@ export default function App(props: Props): React.Node {
       ref={scrollRef}
       style={styles.scrollView}
     >
+      <StatusBar style="light" />
       <View style={styles.container}>
         <Header title="Distance" />
         <View style={styles.distanceButtonContainer}>
