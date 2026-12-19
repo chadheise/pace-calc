@@ -8,7 +8,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "ios": {
-      "bundleIdentifier": "com.manorllc.paceCalc",
+      "bundleIdentifier": "dev.nibblybits.pacecalc",
       "buildNumber": "1.0.3",
       "supportsTablet": false,
       "usesIcloudStorage": false,
@@ -19,7 +19,7 @@
       }
     },
     "android": {
-      "package": "com.manorllc.paceCalc",
+      "package": "dev.nibblybits.pacecalc",
       "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon-android-foreground.png",
