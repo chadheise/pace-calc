@@ -66,6 +66,6 @@ describe("app", () => {
       "https://nibblybits.dev/pacecalc/privacy/",
     );
     await fireEvent.press(screen.getByRole("link", { name: /Nibbly Bits/ }));
-    expect(openURL).toHaveBeenLastCalledWith("https://nibblybits.dev/");
+    expect(openURL).toHaveBeenLastCalledWith("https://www.nibblybits.dev/");
   });
 });

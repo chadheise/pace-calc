@@ -23,8 +23,8 @@ const OPTIONS: { value: Appearance; label: string }[] = [
   { value: "dark", label: "Dark" },
 ];
 
-const SITE_URL = "https://nibblybits.dev/";
-const PRIVACY_URL = `${SITE_URL}pacecalc/privacy/`;
+const SITE = "www.nibblybits.dev";
+const PRIVACY_URL = "https://nibblybits.dev/pacecalc/privacy/";
 
 export default function Settings() {
   const { isDark, colors } = useTheme();
@@ -96,8 +96,9 @@ export default function Settings() {
       </View>
 
       <Pressable
+        accessibilityLabel={`Nibbly Bits, ${SITE}`}
         accessibilityRole="link"
-        onPress={() => Linking.openURL(SITE_URL)}
+        onPress={() => Linking.openURL(`https://${SITE}/`)}
         style={({ pressed }) => [styles.maker, { opacity: pressed ? 0.5 : 1 }]}
       >
         <Image
@@ -108,9 +109,7 @@ export default function Settings() {
               : require("../../assets/nibbly-bits.png")
           }
         />
-        <Text style={[styles.makerText, { color: colors.muted }]}>
-          Made by Nibbly Bits
-        </Text>
+        <Text style={[styles.makerLink, { color: colors.pace }]}>{SITE}</Text>
       </Pressable>
     </ScrollView>
   );
@@ -153,7 +152,8 @@ const styles = StyleSheet.create({
     marginTop: 32,
     padding: 8,
   },
-  makerText: {
+  makerLink: {
     fontSize: 15,
+    textDecorationLine: "underline",
   },
 });

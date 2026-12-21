@@ -35,8 +35,19 @@ You can't change the bundle ID after uploading a build.
 ### 1. Check your Apple account
 
 - [x] You can sign in at [developer.apple.com/account](https://developer.apple.com/account).
-- [x] The expired membership is **Individual**, so your legal name will be shown as the seller on the App Store, not Nibbly Bits. No company paperwork is needed.
+- [x] The expired membership is **Individual**, so your legal name will be shown as the seller on the App Store. See below to show Nibbly Bits instead.
 - [x] The old app is **Quick Pace Calc**, version 1.0.3, with the status "Ready for Distribution".
+
+#### Optional: show Nibbly Bits as the seller
+
+Apple shows the legal name of whoever holds the membership. It doesn't accept trade names or DBAs, so registering "Nibbly Bits" as a DBA isn't enough. You would need to:
+
+1. Form a legal entity with that name, such as Nibbly Bits LLC. The seller name is the entity's legal name.
+2. Get a free [D-U-N-S number](https://developer.apple.com/support/D-U-N-S/) for it. Allow up to 5 business days, plus up to 2 more for Apple to receive it.
+3. Set up an email address at `nibblybits.dev`. Apple requires a work email on the organization's own domain, so the Gmail address won't do.
+4. Renew the individual membership, then [ask Apple to convert it](https://developer.apple.com/help/account/membership/updating-your-account-information/) to an organization. Apple says this has to come after renewal. Ask how it affects your existing app.
+
+Steps 1 to 3 can be done before renewing. You can also launch under your own name and convert later. Either way, Nibbly Bits can still appear in the app, on the website and in the listing's description.
 
 ### 2. Publish the website changes
 
