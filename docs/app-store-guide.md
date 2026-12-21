@@ -6,11 +6,11 @@ The app, web pages and screenshots are prepared. Before renewing, publish the we
 
 ## This will be a new app
 
-The published app used the bundle ID `com.manorllc.paceCalc`. This version uses `dev.nibblybits.pacecalc`, so Apple treats it as a separate app:
+The published app, **Quick Pace Calc** 1.0.3, used the bundle ID `com.manorllc.paceCalc`. This version uses `dev.nibblybits.pacecalc`, so Apple treats it as a separate app:
 
 - It gets a new listing, with no ratings or reviews from the old one.
 - People who have the old app won't receive an update. They need to install the new one.
-- The old listing may still hold its name, so you may need a different name.
+- The old listing holds the name "Quick Pace Calc", so the new app needs a different one.
 - The old listing must be taken off sale separately (Part 2, step 2).
 
 You can't change the bundle ID after uploading a build.
@@ -34,10 +34,9 @@ You can't change the bundle ID after uploading a build.
 
 ### 1. Check your Apple account
 
-- [ ] Sign in at [developer.apple.com/account](https://developer.apple.com/account) and confirm you can still get in, including two-factor authentication.
-- [ ] Note whether the expired membership is **Individual** or **Organization** (possibly Manor LLC). An individual's legal name is shown as the seller, and an organization's name is shown for an organization.
-- [ ] If it belongs to an organization, check that the organization still legally exists and that its details are current. If not, ask Apple Support about your options before paying.
-- [ ] Sign in to [App Store Connect](https://appstoreconnect.apple.com). Some features stay available after expiry, so note the old app's exact name, last version and status if you can see them.
+- [x] You can sign in at [developer.apple.com/account](https://developer.apple.com/account).
+- [x] The expired membership is **Individual**, so your legal name will be shown as the seller on the App Store, not Nibbly Bits. No company paperwork is needed.
+- [x] The old app is **Quick Pace Calc**, version 1.0.3, with the status "Ready for Distribution".
 
 ### 2. Publish the website changes
 
@@ -47,7 +46,7 @@ The privacy policy and support page are written in the `nibblybits` repository. 
   - `https://nibblybits.dev/pacecalc/privacy/`
   - `https://nibblybits.dev/pacecalc/support/`
 - [x] The contact address, `nibblybitsdev@gmail.com`, works. To change it later, edit `src/site.ts`.
-- [ ] Don't use the old policy in `resources/`. It says the app collects personal data, which is no longer true.
+- [x] The outdated 2019 privacy policy has been deleted.
 
 ### 3. Merge the app changes
 
@@ -65,7 +64,8 @@ The screenshots are ready in `resources/app-store-screenshots/`. Each folder has
 
 The iPhone Duo sets are optional for now. From April 2027, Apple requires them for apps built with the iOS 27.1 SDK or later, which includes your Xcode 27.3.
 
-- [ ] Look through them and choose the order. The first ones matter most because they appear in search results.
+- [x] You have reviewed the screenshots.
+- [ ] Choose the order when you upload them. The first ones matter most because they appear in search results.
 
 ### 5. Prepare the listing
 
@@ -79,7 +79,7 @@ Drafts to edit:
 | Promotional text (optional) | 170 characters | `Enter a distance and time to see your pace, your speed and matching race times, from 5 km to a marathon.` |
 | Category | | Health & Fitness, with Utilities as secondary |
 | Price | | Free |
-| Copyright | | `[year] [your name or company]` |
+| Copyright | | `[year] [your name]` |
 | SKU (private, permanent) | | `pacecalc-ios-2` |
 | Support URL | | `https://nibblybits.dev/pacecalc/support/` |
 | Marketing URL (optional) | | `https://nibblybits.dev/pacecalc/` |
@@ -129,9 +129,9 @@ Notes for the reviewer:
 
 ### 2. Deal with the old listing
 
-Apple says free apps return to the store within 24 hours of a late renewal, so the old version could reappear.
+Apple says free apps return to the store within 24 hours of a late renewal, and Quick Pace Calc is still "Ready for Distribution", so expect it to reappear.
 
-- [ ] If you don't want that, open the old app in App Store Connect and remove it from sale under Pricing and Availability.
+- [ ] If you don't want both apps listed, open Quick Pace Calc in App Store Connect and remove it from sale under Pricing and Availability.
 - [ ] Don't use **Remove App** to free up its name. You would give up the name, and someone else could take it.
 
 ### 3. Create the app
