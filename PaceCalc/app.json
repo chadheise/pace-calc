@@ -4,12 +4,13 @@
     "slug": "pace-calc",
     "description": "App for quickly calculating and converting running paces to different distances and units",
     "platforms": ["ios", "android"],
-    "version": "1.0.3",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "ios": {
       "bundleIdentifier": "dev.nibblybits.pacecalc",
-      "buildNumber": "1.0.3",
+      "buildNumber": "1",
+      "config": { "usesNonExemptEncryption": false },
       "supportsTablet": false,
       "usesIcloudStorage": false,
       "icon": {
@@ -54,6 +55,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3ded6120-1125-11e9-bf16-db94b2296f2e"
+      }
+    },
+    "owner": "chadheise"
   }
 }
