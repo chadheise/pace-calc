@@ -61,17 +61,17 @@ The privacy policy and support page are written in the `nibblybits` repository. 
 
 ### 3. Merge the app changes
 
-- [ ] Push `modernize-app` and merge it to `master`.
+- [x] Push `modernize-app` and merge it to `master`.
 
 ### 4. Check the screenshots
 
 The screenshots are ready in `resources/app-store-screenshots/`. Each folder has a 5 km run in dark and light mode, a marathon in dark mode and an 8 mile run in light mode. None have transparency, and you can upload up to 10 per size.
 
-| Folder | Size | Needed for |
-|---|---|---|
-| `iphone` | 1206 × 2622 | iPhone with Dynamic Island (medium display), which Apple lists as required |
-| `duo-outer` | 1398 × 2034 | iPhone Duo, outer display |
-| `duo-inner` | 2853 × 2007 | iPhone Duo, inner display |
+| Folder      | Size        | Needed for                                                                 |
+| ----------- | ----------- | -------------------------------------------------------------------------- |
+| `iphone`    | 1206 × 2622 | iPhone with Dynamic Island (medium display), which Apple lists as required |
+| `duo-outer` | 1398 × 2034 | iPhone Duo, outer display                                                  |
+| `duo-inner` | 2853 × 2007 | iPhone Duo, inner display                                                  |
 
 The iPhone Duo sets are optional for now. From April 2027, Apple requires them for apps built with the iOS 27.1 SDK or later, which includes your Xcode 27.3.
 
@@ -82,19 +82,19 @@ The iPhone Duo sets are optional for now. From April 2027, Apple requires them f
 
 Drafts to edit:
 
-| Field | Limit | Draft |
-|---|---|---|
-| Name | 30 characters | `Pace Calc: Race Times` |
-| Subtitle | 30 characters | `Running pace and speed` |
-| Keywords | 100 bytes | `run,runner,marathon,half,5k,10k,converter,mile,km,min,split,finish,treadmill,training,jog,predict` |
+| Field                       | Limit          | Draft                                                                                                      |
+| --------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------- |
+| Name                        | 30 characters  | `Pace Calc: Race Times`                                                                                    |
+| Subtitle                    | 30 characters  | `Running pace and speed`                                                                                   |
+| Keywords                    | 100 bytes      | `run,runner,marathon,half,5k,10k,converter,mile,km,min,split,finish,treadmill,training,jog,predict`        |
 | Promotional text (optional) | 170 characters | `Enter a distance and time to see your pace, your speed and matching race times, from 5 km to a marathon.` |
-| Category | | Health & Fitness, with Utilities as secondary |
-| Price | | Free |
-| Copyright | | `[year] [your name]` |
-| SKU (private, permanent) | | `pacecalc-ios-2` |
-| Support URL | | `https://nibblybits.dev/pacecalc/support/` |
-| Marketing URL (optional) | | `https://nibblybits.dev/pacecalc/` |
-| Privacy policy URL | | `https://nibblybits.dev/pacecalc/privacy/` |
+| Category                    |                | Health & Fitness, with Utilities as secondary                                                              |
+| Price                       |                | Free                                                                                                       |
+| Copyright                   |                | `[year] [your name]`                                                                                       |
+| SKU (private, permanent)    |                | `pacecalc-ios-2`                                                                                           |
+| Support URL                 |                | `https://nibblybits.dev/pacecalc/support/`                                                                 |
+| Marketing URL (optional)    |                | `https://nibblybits.dev/pacecalc/`                                                                         |
+| Privacy policy URL          |                | `https://nibblybits.dev/pacecalc/privacy/`                                                                 |
 
 The name must be unique on the App Store, and you can only confirm that it's available after renewing. Several apps already use names like "PaceCalc", so choose one or two backups. The name under the icon can stay "Pace Calc".
 
@@ -169,6 +169,7 @@ Apple says free apps return to the store within 24 hours of a late renewal, and 
   ```
 
   Sign in with your Apple account when asked, and let EAS create the certificate and profile. The old ones have probably expired.
+
 - [ ] Wait for the build to finish processing, usually 10 to 15 minutes. Check your email for warnings from Apple.
 - [ ] If you need to upload again, raise `ios.buildNumber` first. Each upload of a version needs a new number.
 
