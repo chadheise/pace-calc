@@ -1,6 +1,14 @@
 import { SymbolView } from "expo-symbols";
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Image,
+  Linking,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 import {
   type Appearance,
@@ -14,6 +22,9 @@ const OPTIONS: { value: Appearance; label: string }[] = [
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
 ];
+
+const SITE_URL = "https://nibblybits.dev/";
+const PRIVACY_URL = `${SITE_URL}pacecalc/privacy/`;
 
 export default function Settings() {
   const { colors } = useTheme();
@@ -60,6 +71,44 @@ export default function Settings() {
           </Pressable>
         ))}
       </View>
+
+      <Text
+        accessibilityRole="header"
+        style={[styles.header, styles.nextHeader, { color: colors.muted }]}
+      >
+        About
+      </Text>
+      <View style={[styles.group, { backgroundColor: colors.surface }]}>
+        <Pressable
+          accessibilityRole="link"
+          onPress={() => Linking.openURL(PRIVACY_URL)}
+          style={({ pressed }) => [styles.row, { opacity: pressed ? 0.5 : 1 }]}
+        >
+          <Text style={[styles.label, { color: colors.text }]}>
+            Privacy Policy
+          </Text>
+          <SymbolView
+            name={{ ios: "arrow.up.right", android: "open_in_new" }}
+            size={16}
+            tintColor={colors.muted}
+          />
+        </Pressable>
+      </View>
+
+      <Pressable
+        accessibilityRole="link"
+        onPress={() => Linking.openURL(SITE_URL)}
+        style={({ pressed }) => [styles.maker, { opacity: pressed ? 0.5 : 1 }]}
+      >
+        <Image
+          accessible={false}
+          source={require("../../assets/nibbly-bits.png")}
+          style={styles.makerIcon}
+        />
+        <Text style={[styles.makerText, { color: colors.muted }]}>
+          Made by Nibbly Bits
+        </Text>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -76,6 +125,9 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     marginLeft: 16,
   },
+  nextHeader: {
+    marginTop: 28,
+  },
   group: {
     borderRadius: 12,
     paddingHorizontal: 16,
@@ -90,5 +142,20 @@ const styles = StyleSheet.create({
   label: {
     flexShrink: 1,
     fontSize: 17,
+  },
+  maker: {
+    alignItems: "center",
+    alignSelf: "center",
+    gap: 10,
+    marginTop: 32,
+    padding: 8,
+  },
+  makerIcon: {
+    borderRadius: 12,
+    height: 52,
+    width: 52,
+  },
+  makerText: {
+    fontSize: 15,
   },
 });

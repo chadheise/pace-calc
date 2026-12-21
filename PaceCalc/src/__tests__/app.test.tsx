@@ -1,6 +1,6 @@
 import Storage from "expo-sqlite/kv-store";
 import { fireEvent, renderRouter, screen } from "expo-router/testing-library";
-import { Appearance } from "react-native";
+import { Appearance, Linking } from "react-native";
 
 const type = (label: string, text: string) =>
   fireEvent.changeText(screen.getByLabelText(label), text);
@@ -56,5 +56,16 @@ describe("app", () => {
       expect(setColorScheme).toHaveBeenLastCalledWith(value);
       expect(Storage.getItemSync("colorScheme")).toBe(value);
     }
+  });
+
+  it("links to the privacy policy and Nibbly Bits from settings", async () => {
+    const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
+    await fireEvent.press(screen.getByRole("button", { name: "Settings" }));
+    await fireEvent.press(screen.getByRole("link", { name: "Privacy Policy" }));
+    expect(openURL).toHaveBeenLastCalledWith(
+      "https://nibblybits.dev/pacecalc/privacy/",
+    );
+    await fireEvent.press(screen.getByRole("link", { name: /Nibbly Bits/ }));
+    expect(openURL).toHaveBeenLastCalledWith("https://nibblybits.dev/");
   });
 });
