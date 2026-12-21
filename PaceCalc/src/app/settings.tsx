@@ -27,7 +27,7 @@ const SITE_URL = "https://nibblybits.dev/";
 const PRIVACY_URL = `${SITE_URL}pacecalc/privacy/`;
 
 export default function Settings() {
-  const { colors } = useTheme();
+  const { isDark, colors } = useTheme();
   const [appearance, setSelected] = useState(getAppearance);
 
   return (
@@ -102,8 +102,11 @@ export default function Settings() {
       >
         <Image
           accessible={false}
-          source={require("../../assets/nibbly-bits.png")}
-          style={styles.makerIcon}
+          source={
+            isDark
+              ? require("../../assets/nibbly-bits-dark.png")
+              : require("../../assets/nibbly-bits.png")
+          }
         />
         <Text style={[styles.makerText, { color: colors.muted }]}>
           Made by Nibbly Bits
@@ -149,11 +152,6 @@ const styles = StyleSheet.create({
     gap: 10,
     marginTop: 32,
     padding: 8,
-  },
-  makerIcon: {
-    borderRadius: 12,
-    height: 52,
-    width: 52,
   },
   makerText: {
     fontSize: 15,
